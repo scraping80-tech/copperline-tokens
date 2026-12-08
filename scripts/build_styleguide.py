@@ -12,7 +12,7 @@ def swatches():
     for name, code in COLORS.items())
 def pairings():
   return "\n".join(
-    f'<div class="pair" style="background:{{COLORS[bg]};color:{COLORS[fg]}">{fg} on {bg}: Payment sent</div>'
+    f'<div class="pair" style="background:{COLORS[bg]};color:{COLORS[fg]}">{fg} on {bg}: Payment sent</div>'
     for fg, bg in TOKENS["pairing"])
 def type_scale():
   gap = TOKENS["space"]["sm"]
@@ -26,8 +26,8 @@ def spacing():
 def main():
   body = ("<h1>Copperline UI</h1>"
           '<p class="lead">Design tokens for Copperline Payments, rendered from tokens.json.</p>'
-          f'<h2>Color</h2><div class="grid">{swatches()},/div>'
-          f"<h2>Text on background</h2>{type_scale()}"
+          f'<h2>Color</h2><div class="grid">{swatches()},</div>'
+          f"<h2>Text on background</h2>{pairings()}"
           f"<h2>Type scale</h2>{type_scale()}"
           f"<h2>Spacing</h2>{spacing()}")
   SITE.mkdir(exist_ok=True)
@@ -36,7 +36,7 @@ def main():
   missing = [name for name in COLORS if name not in page]
   if missing:
     raise SystemExit(f"Style guide is missing tokens: {', '.join(missing)}")
-  print("f"Built the style guide: {len(COLORS)} colors, {len(TOKENS['pairing'])} pairings")
+  print(f"Built the style guide: {len(COLORS)} colors, {len(TOKENS['pairing'])} pairings")
 
 if __name__ == "__main__":
   main()
