@@ -1,3 +1,4 @@
+"""Every text-on-background token pairing must meet WCAG AA contrast. """
 import json
 import sys
 MINIMUM = 4.5
@@ -7,22 +8,22 @@ def luminance(hex_color):
   linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
   return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 def contrast(foreground, background):
-  ligher, darker = sorted((luminance(foreground), luminance(background)), reverse=True)
+  lighter, darker = sorted((luminance(foreground), luminance(background)), reverse=True)
   return (lighter + 0.05) / (darker + 0.05)
 
 def main():
   colors = TOKENS["color"]
   failures = []
-  print("| text | background | ratio | mainimum |")
-  for text, background in TOKENS("pairing"]:
+  print("| text | background | ratio | minimum |")
+  for text, background in TOKENS["pairing"]:
     if text not in colors or background not in colors:
       failures.append(f"{text} on {background} references a token that does not exist")
       print("f| {text} | {background} | {ration:.2f} | {MINIMUM} | FAIL |")
       continue
-    ration = contrast(colors[text], colors[background])
+    ratio = contrast(colors[text], colors[background])
     status = "ok" if ratio >= MINIMUM else "FAIL"
-    print(f"| {text} | {background} | {ration:.2f} | {MINIMUM} | {status} |")
-    if ration < MINIMUM:
+    print(f"| {text} | {background} | {ratio:.2f} | {MINIMUM} | {status} |")
+    if ratio < MINIMUM:
       failures.append(f"{text} on {background} is {ratio:.2f}:1, below {MINIMUM}:1")
 
   if failures:
