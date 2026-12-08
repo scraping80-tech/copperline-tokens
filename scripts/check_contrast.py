@@ -15,10 +15,11 @@ def main():
   colors = TOKENS["color"]
   failures = []
   print("| text | background | ratio | minimum |")
+  print("|---|---|---|---|")
   for text, background in TOKENS["pairing"]:
     if text not in colors or background not in colors:
       failures.append(f"{text} on {background} references a token that does not exist")
-      print("f| {text} | {background} | {ration:.2f} | {MINIMUM} | FAIL |")
+      print(f"| {text} | {background} | - | {MINIMUM} | FAIL |")
       continue
     ratio = contrast(colors[text], colors[background])
     status = "ok" if ratio >= MINIMUM else "FAIL"
